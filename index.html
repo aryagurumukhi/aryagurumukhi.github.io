@@ -3,118 +3,131 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>kindred</title>
-<meta name="description" content="kindred connects english learners with older adults for weekly conversations.">
+<meta name="color-scheme" content="light">
+<title>Arya Gurumukhi</title>
+<meta name="description" content="Arya Gurumukhi: Engineering & Business at UC Berkeley via the M.E.T. Program. Building in climate tech, energy, and AI.">
+<meta property="og:title" content="Arya Gurumukhi">
+<meta property="og:description" content="Engineering & Business at UC Berkeley via the M.E.T. Program. Building in climate tech, energy, and AI.">
+<meta property="og:url" content="https://arya.gurumukhi.me">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23e9efe4'/%3E%3Ctext x='16' y='21.5' font-family='Georgia,serif' font-size='15' text-anchor='middle' fill='%232f4a2a'%3EAG%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
 :root{
-  --sky:#EEF4FB;
-  --glow:#D9E3F8;
-  --accent:#9DB9E6;
-  --ink:#1F2D45;
-  --soft:#5F7190;
+  --bg:#fbfbf9; --ink:#111827; --body:#374151; --mute:#8a8f98; --line:#e7e7e2;
+  --chip-green:#eef5ea; --chip-green-ink:#2f4a2a;
+  --chip-blue:#edf2fb; --chip-blue-ink:#25406b;
+  --chip-amber:#fbf1e6; --chip-amber-ink:#6b4317;
+  --sans:Inter,ui-sans-serif,system-ui,sans-serif; --serif:Lora,ui-serif,Georgia,serif;
 }
-*{box-sizing:border-box;margin:0}
-body{
-  min-height:100vh;
-  display:flex;flex-direction:column;justify-content:center;
-  font-family:"Outfit",system-ui,sans-serif;
-  font-weight:300;
-  color:var(--ink);
-  background:
-    radial-gradient(70% 50% at 50% 105%, var(--glow) 0%, rgba(217,227,248,0) 100%),
-    var(--sky);
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 var(--serif);-webkit-font-smoothing:antialiased}
+a{color:var(--ink)}
+:focus-visible{outline:2px solid var(--chip-green-ink);outline-offset:3px;border-radius:3px}
+::selection{background:var(--chip-green)}
+
+.wrap{max-width:640px;margin:0 auto;padding:0 24px}
+
+header{display:flex;justify-content:space-between;align-items:center;padding:36px 0 0;font-family:var(--sans)}
+.brand{font-weight:600;color:var(--mute);text-decoration:none;transition:color .2s}
+.brand:hover{color:var(--ink)}
+.icons{display:flex;gap:16px}
+.icons a{color:var(--mute);display:grid;place-items:center;transition:color .2s,transform .2s}
+.icons a:hover{color:var(--ink);transform:translateY(-1px)}
+.icons svg{width:18px;height:18px}
+
+main{padding:88px 0 40px}
+.intro{display:grid;grid-template-columns:1fr 112px;gap:40px;align-items:start}
+h1{font:600 16px/1.5 var(--sans);color:#000;margin:0 0 18px;letter-spacing:-.005em}
+h1 .wave{display:inline-block;transform-origin:70% 70%;animation:wave 2.4s ease-in-out .6s 1}
+@keyframes wave{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(14deg)}20%{transform:rotate(-8deg)}40%{transform:rotate(-4deg)}50%{transform:rotate(10deg)}}
+p{margin:0 0 18px}
+.intro a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;font-weight:500;transition:text-decoration-color .2s}
+.intro a:hover{text-decoration-color:var(--mute)}
+
+.photo{width:112px;height:112px;border-radius:12px;overflow:hidden;background:var(--chip-green);display:grid;place-items:center;font:400 34px/1 var(--serif);color:var(--chip-green-ink);letter-spacing:.02em;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+
+.meta{font:14px/1.6 var(--sans);color:var(--mute);display:flex;align-items:center;gap:6px;margin:-4px 0 0}
+.meta svg{width:14px;height:14px;flex:none}
+
+h2{font:500 15px/1.5 var(--sans);color:var(--ink);margin:48px 0 14px}
+.things{list-style:none;margin:0;padding:0;font:15px/1.7 var(--sans);color:#6b7280}
+.things li{position:relative;padding-left:20px;margin:0 0 10px}
+.things li::before{content:"";position:absolute;left:4px;top:.72em;width:5px;height:5px;border-radius:50%;background:#d9b48c}
+.chip{display:inline-block;padding:0 7px;border-radius:5px;text-decoration:none;font-weight:500;line-height:1.6;transition:filter .15s,transform .15s}
+.chip:hover{filter:brightness(.96);transform:translateY(-1px)}
+.g{background:var(--chip-green);color:var(--chip-green-ink)}
+.b{background:var(--chip-blue);color:var(--chip-blue-ink)}
+.y{background:var(--chip-amber);color:var(--chip-amber-ink)}
+.yr{font-size:12.5px;color:#a3a7ae;margin-left:2px}
+
+.links{font:15px/1.6 var(--sans);color:var(--mute);margin-top:44px}
+.links a{color:var(--mute);text-decoration:underline;text-decoration-color:#cfd2d6;text-underline-offset:3px;transition:color .2s}
+.links a:hover{color:var(--ink)}
+.links span{margin:0 6px;color:#c4c7cc}
+
+footer{font:13px/1.6 var(--sans);color:#a3a7ae;padding:48px 0 56px;display:flex;justify-content:space-between}
+footer a{color:inherit;text-decoration:none}
+footer a:hover{color:var(--ink)}
+
+.fade{opacity:0;transform:translateY(6px);animation:in .6s ease forwards}
+.fade:nth-child(2){animation-delay:.08s}.fade:nth-child(3){animation-delay:.16s}.fade:nth-child(4){animation-delay:.24s}
+@keyframes in{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.fade,h1 .wave{animation:none;opacity:1;transform:none}}
+
+@media (max-width:560px){
+  main{padding-top:56px}
+  .intro{grid-template-columns:1fr;gap:20px}
+  .photo{order:-1;width:88px;height:88px;font-size:27px}
 }
-main{width:100%;max-width:560px;margin:0 auto;padding:48px 28px}
-.name{font-weight:500;font-size:1.1rem;letter-spacing:.01em}
-h1{
-  font-weight:400;
-  font-size:clamp(2.2rem,8vw,3.6rem);
-  line-height:1.1;
-  letter-spacing:-.02em;
-  margin:64px 0 16px;
-}
-.lead{font-size:1.15rem;color:var(--ink);max-width:30em}
-.sub{font-size:1rem;color:var(--soft);margin-top:14px}
-.values{font-size:1rem;font-weight:500;color:var(--ink);margin-top:28px;letter-spacing:.01em}
-form{display:flex;gap:10px;margin:40px 0 12px;flex-wrap:wrap}
-input[type=email]{
-  flex:1 1 220px;
-  font:inherit;font-weight:400;color:var(--ink);
-  padding:16px 22px;
-  border:0;border-radius:999px;
-  background:rgba(255,255,255,.85);
-}
-input[type=email]::placeholder{color:#93A1B5}
-button{
-  font:inherit;font-weight:500;color:var(--ink);
-  padding:16px 28px;border:0;border-radius:999px;
-  background:var(--accent);cursor:pointer;
-  transition:background .2s;
-}
-button:hover{background:#8AAAE0}
-button:disabled{opacity:.6;cursor:wait}
-input:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-.note{font-size:.95rem;color:var(--soft);min-height:1.5em}
-.note.err{color:#A3402A}
-.hp{position:absolute;left:-9999px}
-@media (max-width:480px){button{flex:1 1 100%}}
 </style>
 </head>
 <body>
-<main>
-  <div class="name">kindred</div>
-  <h1>conversations that keep going.</h1>
-  <p class="lead">kindred pairs english learners with older adults for recurring one-on-one conversations. ai suggests what to talk about and remembers where you left off.</p>
-  <p class="sub">one generation is lonely, the other is out of practice. kindred connects them.</p>
-  <p class="values">connect. converse. contribute.</p>
+<div class="wrap">
+  <header>
+    <a class="brand" href="/">Arya Gurumukhi</a>
+    <nav class="icons" aria-label="Social links">
+      <a href="https://github.com/aryalemonboba" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></a>
+      <a href="https://www.linkedin.com/in/aryagurumukhi" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-4.9c0-1.17-.02-2.68-1.63-2.68-1.64 0-1.89 1.28-1.89 2.6V21h-4z"/></svg></a>
+      <a href="mailto:arya.gurumukhi@berkeley.edu" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6 8.5-6"/></svg></a>
+    </nav>
+  </header>
 
-  <form id="wl" novalidate>
-    <label for="email" class="hp">email</label>
-    <input id="email" name="email" type="email" placeholder="email" autocomplete="email" required>
-    <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off">
-    <button type="submit" id="btn">join the waitlist</button>
-  </form>
-  <p class="note" id="note" role="status" aria-live="polite"></p>
-</main>
+  <main>
+    <section class="intro">
+      <div>
+        <h1 class="fade">Hi, I'm Arya <span class="wave" aria-hidden="true">👋</span></h1>
+        <div class="fade">
+          <p>I study Engineering and Business Administration at <a href="https://www.berkeley.edu">UC Berkeley</a> through the <a href="https://met.berkeley.edu">Management, Entrepreneurship &amp; Technology Program</a>. I grew up in Plano, Texas, where I spent three years building <a href="https://www.aryabionicleaf.com">the Bionic Leaf</a>, a low-cost device that mimics photosynthesis to make clean fuel.</p>
+          <p>These days I build at the intersection of climate tech, energy, and AI.</p>
+        </div>
+        <p class="meta fade"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>Berkeley, California</p>
+      </div>
+      <!-- To use a photo: add headshot.jpg to this folder and replace "AG" with <img src="headshot.jpg" alt="Arya Gurumukhi"> -->
+      <div class="photo fade" aria-hidden="true">AG</div>
+    </section>
 
-<script>
-const ENDPOINT = "https://formspree.io/f/xkjjogrg";
-const form = document.getElementById("wl");
-const note = document.getElementById("note");
-const btn = document.getElementById("btn");
+    <h2>some things i'm working on:</h2>
+    <ul class="things">
+      <li>building <a class="chip g" href="https://kilnlabs.studio">Kiln Labs</a> — a search engine for energy materials discovery</li>
+      <li>building <a class="chip b" href="https://kindredwaitlist.me">kindred</a> — pairing English learners with older adults for recurring one-on-one conversations, with AI that remembers where you left off</li>
+      <li>built <a class="chip y" href="https://www.aryabionicleaf.com">The Bionic Leaf</a> — solar-powered artificial photosynthesis that makes low-cost hydrogen fuel with a novel nickel-oxide catalyst</li>
+      <li>studying at <a class="chip b" href="https://met.berkeley.edu">UC Berkeley M.E.T.</a> — Engineering &amp; Business Administration</li>
+    </ul>
 
-form.addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const email = form.email.value.trim();
-  note.className = "note";
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    note.textContent = "please enter a valid email.";
-    note.classList.add("err");
-    return;
-  }
-  if (form._gotcha.value) return;
-  btn.disabled = true;
-  btn.textContent = "joining...";
-  try {
-    const res = await fetch(ENDPOINT, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify({ email })
-    });
-    if (!res.ok) throw new Error();
-    form.reset();
-    note.textContent = "you're on the list. thank you.";
-  } catch {
-    note.textContent = "something went wrong. please try again.";
-    note.classList.add("err");
-  } finally {
-    btn.disabled = false;
-    btn.textContent = "join the waitlist";
-  }
-});
-</script>
+    <div class="links">
+      <a href="https://github.com/aryalemonboba">github</a><span>/</span><a href="https://www.linkedin.com/in/aryagurumukhi">linkedin</a><span>/</span><a href="mailto:arya.gurumukhi@berkeley.edu">email</a>
+    </div>
+  </main>
+
+  <footer>
+    <span>© <span id="y">2026</span> Arya Gurumukhi</span>
+    <a href="#">Back to top ↑</a>
+  </footer>
+</div>
+<script>document.getElementById('y').textContent=new Date().getFullYear()</script>
 </body>
 </html>
