@@ -44,10 +44,7 @@ main{padding:76px 0 24px}
 /* Hero: photo on the left */
 .hero{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center}
 .photo{position:relative;width:104px;height:104px;flex:none}
-.photo::before{content:"";position:absolute;inset:-4px;border-radius:50%;
-  background:conic-gradient(from 200deg,var(--sun),#f3c873,var(--leaf),#7fb98d,var(--sun));animation:spin 14s linear infinite}
-.photo::after{content:"";position:absolute;inset:-1px;border-radius:50%;background:var(--bg)}
-.photo img{position:relative;z-index:1;width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.photo img{width:100%;height:100%;border-radius:10px;object-fit:cover;display:block}
 h1{font:600 26px/1.2 var(--sans);color:#000;margin:0 0 6px;letter-spacing:-.02em}
 .tagline{font:italic 400 19px/1.45 var(--serif);color:var(--ink);margin:0}
 .tagline .hl{background:linear-gradient(transparent 62%,var(--sun-soft) 62%);padding:0 2px}
